@@ -1,0 +1,19 @@
+fastapi==0.162.0
+uvicorn==0.54.0
+SQLAlchemy==2.1.6
+pydantic==2.13.5
+bcrypt==5.0.0
+PyJWT==2.15.0
+python-multipart==0.0.32
+pandas==3.0.5
+numpy==2.5.3
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+tzdata>=2024.1  # basis data zona waktu (WIB) untuk server tanpa tzdata sistem
+psycopg[binary]>=3.2
+openpyxl==3.1.5
+reportlab==5.0.1
+# pengujian
+pytest==9.1.1
+httpx==0.28.1

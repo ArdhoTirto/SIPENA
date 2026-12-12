@@ -1,0 +1,17 @@
+# Blueprint Render (opsional): New > Blueprint > pilih repo ini
+services:
+  - type: web
+    name: sipena
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # isi manual: connection string Neon
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: ALLOW_WEB_RETRAIN
+        value: "false"       # RAM 512 MB tidak cukup untuk latih ulang; lakukan dari laptop

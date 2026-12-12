@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palet: off-white hangat, tinta nyaris-hitam, sage muted, aksen biru #0064E6 */
+    --background: 45 14% 97.3%;        /* #faf9f6 */
+    --foreground: 150 3% 9%;           /* #161716 */
+    --card: 0 0% 100%;
+    --card-foreground: 150 3% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 3% 9%;
+    --primary: 214 100% 45%;           /* #0064E6 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 10% 93.5%;
+    --secondary-foreground: 150 3% 12%;
+    --muted: 45 10% 93.5%;
+    --muted-foreground: 140 2% 44%;    /* sage #6e726f */
+    --accent: 214 100% 96%;
+    --accent-foreground: 214 90% 32%;
+    --destructive: 4 74% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 8% 88.5%;
+    --input: 45 8% 88.5%;
+    --ring: 214 100% 45%;
+    --radius: 0.625rem;
+    --success: 152 62% 32%;
+    --warning: 32 92% 36%;
+    --danger: 4 74% 46%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.16);
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: hsl(45 6% 82%); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer utilities {
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .micro-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+  .card-surface {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 14px;
+  }
+  .hairline { border-color: hsl(var(--border)); }
+
+  .anim-in {
+    animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .anim-in-d1 { animation-delay: 0.05s; }
+  .anim-in-d2 { animation-delay: 0.1s; }
+  .anim-in-d3 { animation-delay: 0.15s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .press {
+    transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .press:active { transform: scale(0.97); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in, .anim-in-d1, .anim-in-d2, .anim-in-d3 { animation: none; }
+    .press { transition: none; }
+    .press:active { transform: none; }
+  }
+}
+
+/* ---------- Struk thermal 80 mm ---------- */
+.print-root { display: none; }
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+  body > *:not(.print-root) { display: none !important; }
+  body { background: #fff !important; }
+  .print-root { display: block; }
+  .receipt {
+    width: 72mm; margin: 0 auto; padding: 3mm 0 6mm;
+    font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10.5px; line-height: 1.35; color: #000;
+  }
+  .receipt p { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .receipt .r-row { display: flex; justify-content: space-between; gap: 6px; }
+  .receipt .r-row span:last-child { text-align: right; }
+  .receipt .r-center { text-align: center; }
+  .receipt .r-bold { font-weight: 700; }
+  .receipt .r-lg { font-size: 12.5px; }
+  .receipt .r-small { font-size: 9px; margin-top: 2mm; }
+  .receipt .r-item { margin-bottom: 1mm; }
+}

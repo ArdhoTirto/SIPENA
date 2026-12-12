@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+.env
+.venv/
+# model.joblib SENGAJA ikut di-commit agar server hosting langsung punya model
+frontend/node_modules/
+frontend/dist/

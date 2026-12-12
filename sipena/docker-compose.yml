@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sipena
+      POSTGRES_PASSWORD: sipena
+      POSTGRES_DB: sipena
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sipena"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://sipena:sipena@db:5432/sipena
+      SECRET_KEY: ${SECRET_KEY:-ganti-dengan-string-acak-panjang}
+      MODEL_DIR: /models
+    volumes: [models:/models]
+    depends_on: {db: {condition: service_healthy}}
+    ports: ["8000:8000"]   # aplikasi + API di http://localhost:8000
+
+volumes:
+  pgdata:
+  models:

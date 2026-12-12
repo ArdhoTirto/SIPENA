@@ -36,7 +36,7 @@ Buka dari HP, tablet, atau laptop. Tidak perlu install apa pun.
 2. Login dengan akun yang diberikan pengelola toko.
 3. Pilih menu sesuai peran Anda dan mulai bekerja.
 
-> Server gratis tertidur saat tidak dipakai. Jika halaman butuh waktu saat pertama dibuka, tunggu sekitar 30 - 60 detik.
+> Server gratis tertidur saat tidak dipakai. Jika halaman butuh waktu saat pertama dibuka, tunggu sekitar 30 detik.
 
 ---
 

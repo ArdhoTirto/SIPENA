@@ -1,6 +1,6 @@
 # SIPENA
 
-**Kelola kasir, stok, dan pembelian toko Anda dalam satu aplikasi web.**
+**Kelola kasir, stok, dan pembelian toko Anda dalam satu aplikasi web**
 
 SIPENA membantu toko kecil dan menengah berhenti menebak-nebak stok. Penjualan tercatat otomatis, stok berkurang setiap ada transaksi, dan sistem memberi tahu kapan barang harus dipesan ulang.
 

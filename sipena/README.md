@@ -94,17 +94,6 @@ docker compose up --build       # http://localhost:8000
 
 Gunakan Render (aplikasi) + Neon (database). Panduan langkah demi langkah ada di [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
-## Akun demo
-
-Masukkan username dan kata sandi secara manual di halaman login. Akun dibuat oleh seed; segera ganti kata sandinya lewat menu Pengguna bila dipakai di luar demo.
-
-| Peran | Username / password | Akses utama |
-|---|---|---|
-| Admin | `admin` / `admin123` | Semua menu, termasuk pengguna, model ML, impor, pengaturan toko, dan audit |
-| Owner | `owner` / `owner123` | Dashboard, prediksi, model ML, laporan, riwayat, kasir, impor, lihat pembelian |
-| Kasir | `kasir` / `kasir123` | Kasir, riwayat transaksi sendiri, daftar produk |
-| Gudang | `gudang` / `gudang123` | Stok masuk, opname, pembelian (supplier & PO), rekomendasi restock, laporan stok |
-
 ## Pengujian
 
 ```bat
